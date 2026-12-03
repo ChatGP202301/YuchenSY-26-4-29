@@ -447,3 +447,8 @@ html[dir="rtl"] .pp-switcher-arrow {
     padding: 15px;
   }
 }
+
+.pp-mobile-actions { display: none; }
+@media (max-width: 640px) {
+  .pp-mobile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+}

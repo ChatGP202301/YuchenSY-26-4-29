@@ -224,10 +224,10 @@ These links complete the directory. Pages already linked above are omitted here.
 - [Plug-In UDF Coconut-Shell Granular Activated Carbon Filter Cartridge \| Yuchen Water OEM](https://www.yuchensy.com/en/product-plug-in-udf-coconut-shell-granular-activated-carbon-filter-cartridge.html)
 - [Plug-In UF Membrane Filter Cartridge \| Yuchen Water OEM](https://www.yuchensy.com/en/product-plug-in-uf-membrane-filter-cartridge.html)
 - [Portable Custom RO Water Purifier 400G-800G \| Yuchen Water](https://www.yuchensy.com/en/product-portable-custom-ro-water-purifier-400g-800g.html)
-- [Industrial PP Filter End Configurations — 222/226, Fin and Flat \| Yuchen Water](https://www.yuchensy.com/en/product-pp-fin-cap.html)
-- [PP Melt-Blown Filter with Silicone O-ring \| Yuchen Water](https://www.yuchensy.com/en/product-pp-silicon-ring.html)
-- [PP Melt-Blown Sediment Filter Cartridges — SOE and DOE \| Yuchen Water](https://www.yuchensy.com/en/product-pp-soe-doe.html)
-- [PP Melt-Blown Sediment Filter Cartridge \| Yuchen Water](https://www.yuchensy.com/en/product-pp-spun.html)
+- [Industrial PP Filter End Configurations — 222/226, Fin and Flat \| Yuchen Water](https://www.yuchensy.com/en/product-pp-fin-cap.html) — Check the adapter, opposite end, seal seat and installed dimensions.
+- [PP Melt-Blown Filter with Silicone O-ring \| Yuchen Water](https://www.yuchensy.com/en/product-pp-silicon-ring.html) — Check ring dimensions, adapter and seal seat.
+- [PP Melt-Blown Sediment Filter Cartridges — SOE and DOE \| Yuchen Water](https://www.yuchensy.com/en/product-pp-soe-doe.html) — Listed dimensions apply to DOE; verify SOE against the housing drawing.
+- [PP Melt-Blown Sediment Filter Cartridge \| Yuchen Water](https://www.yuchensy.com/en/product-pp-spun.html) — Match length, diameters, ends and filtration rating.
 - [PP Melt Blown Filter \| Yuchen Water](https://www.yuchensy.com/en/product-ppf-cartridge.html)
 - [Precision Filter RO Water Purification Equipment 250-1000 L/h](https://www.yuchensy.com/en/product-precision-filter-ro-water-purification-equipment-250-1000lph.html)
 - [Pump-Free Five-Stage RO Water Purifier \| Yuchen Water](https://www.yuchensy.com/en/product-pump-free-five-stage-ro-water-purifier.html)
@@ -13222,12 +13222,12 @@ These links complete the directory. Pages already linked above are omitted here.
 - [Вертикальный диспенсер воды MT-V-E300A \| Yuchen Water](https://www.yuchensy.com/ru/product-mt-v-e300a.html)
 - [PCO · PP / UDF / CTO / T33 / PCO / UF · плоский торец · высокое йодное число \| Yuchen Water](https://www.yuchensy.com/ru/product-pco-pp-udf-cto-t33-pco-uf-%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%B8%D0%B9-%D1%82%D0%BE%D1%80%D0%B5%D1%86-%D0%B2%D1%8B%D1%81%D0%BE%D0%BA%D0%BE%D0%B5-%D0%B9%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5-%D1%87%D0%B8%D1%81%D0%BB%D0%BE.html)
 - [Портативный RO-очиститель воды под заказ 400G-800G \| Yuchen Water](https://www.yuchensy.com/ru/product-portable-custom-ro-water-purifier-400g-800g.html)
-- [PP melt-blown фильтр с ребристой торцевой крышкой \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-fin-cap.html)
+- [Торцевые исполнения картриджей PP — 222/226, ребристый и плоский торцы \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-fin-cap.html) — Сверьте адаптер, противоположный торец, уплотнение и установочные размеры.
 - [PP / PCP · PP / UDF / CTO / PCO / PCP / PCPF · картридж большого диаметра · активированный уголь из скорлупы кокоса · текстурированный внешний слой PP \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-pcp-pp-udf-cto-pco-pcp-pcpf-kartridz-bol-sogo-diametra-aktivirovannyj-ugol-iz-skorlupy-kokosa-teksturirovannyj-vnesnij-sloj-pp.html)
 - [PP · PP / UDF / CTO / PCO / PCP / PCPF · картридж большого диаметра · рифлёный \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-pp-udf-cto-pco-pcp-pcpf-%D0%BA%D0%B0%D1%80%D1%82%D1%80%D0%B8%D0%B4%D0%B6-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B3%D0%BE-%D0%B4%D0%B8%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D0%B0-%D1%80%D0%B8%D1%84%D0%BB%D1%91%D0%BD%D1%8B%D0%B9.html)
-- [PP melt-blown фильтр с силиконовым кольцом \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-silicon-ring.html)
-- [Промышленный PP melt-blown осадочный фильтр (SOE/DOE) \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-soe-doe.html)
-- [PP melt-blown осадочный фильтрующий картридж \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-spun.html)
+- [Картридж PP с силиконовым уплотнительным кольцом \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-silicon-ring.html) — Сверьте размеры кольца, адаптер и посадочное место уплотнения.
+- [Промышленный осадочный картридж PP с торцами SOE или DOE \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-soe-doe.html) — Размеры в таблицах относятся к DOE; исполнение SOE сверяют по чертежу корпуса.
+- [Осадочный картридж из полипропиленового волокна \| Yuchen Water](https://www.yuchensy.com/ru/product-pp-spun.html) — Сверьте длину, диаметры, торцы и тонкость фильтрации.
 - [PP melt-blown картридж из полипропиленового волокна \| Yuchen Water](https://www.yuchensy.com/ru/product-ppf-cartridge.html)
 - [RO-оборудование для очистки воды с прецизионным фильтром 250-1000 л/ч](https://www.yuchensy.com/ru/product-precision-filter-ro-water-purification-equipment-250-1000lph.html)
 - [Пятиступенчатая система обратного осмоса без насоса \| Yuchen Water](https://www.yuchensy.com/ru/product-pump-free-five-stage-ro-water-purifier.html)

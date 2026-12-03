@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Поиск по сайту | Yuchen Water</title>
+  <link rel="stylesheet" href="../assets/styles.min.css">
+  <style>
+    .search-page { max-width: 54rem; margin-inline: auto; padding-block: 32px; overflow-wrap: anywhere; }
+    .search-page form { display: grid; gap: 10px; margin-block: 20px; }
+    .search-page input { width: 100%; border: 1px solid #517080; border-radius: 6px; padding: 12px; font: inherit; }
+    .search-page button { justify-self: start; }
+    .search-page [hidden] { display: none; }
+    .search-page li { margin: 0 0 16px 24px; }
+    .search-page li a { text-decoration: underline; }
+  </style>
+  <script src="../assets/ru-search-core.js?v=ru-search-20261128" data-search-core-only defer></script>
+  <script src="../assets/ru-site-search.js" defer></script>
+</head>
+<body>
+<main class="container search-page" data-index-version="30aa547be6a120cc">
+  <nav aria-label="Навигация"><a href="/ru/">Главная</a> · <a href="/ru/products.html">Каталог</a></nav>
+  <h1>Поиск по сайту</h1>
+  <form role="search" method="get" action="/ru/search.html">
+    <label for="query">Название, модель или ключевое слово</label>
+    <input id="query" type="search" name="q" maxlength="120" required>
+    <button class="btn" type="submit">Найти</button>
+  </form>
+  <p role="status"></p>
+  <ol id="results"></ol>
+  <button class="btn" type="button" id="more" hidden>Показать ещё</button>
+  <noscript><p>Для поиска включите JavaScript или откройте <a href="/ru/products.html">каталог</a>.</p></noscript>
+</main>
+</body>
+</html>
