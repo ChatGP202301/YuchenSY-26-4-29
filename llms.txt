@@ -13380,6 +13380,7 @@ These links complete the directory. Pages already linked above are omitted here.
 - [T33 — техническое руководство по выбору \| Yuchen Water](https://www.yuchensy.com/ru/t33-inline-filter.html)
 - [Категория UF мембранных фильтров \| Yuchen Water](https://www.yuchensy.com/ru/uf-membrane-filter.html)
 - [Vontron Центр знаний о мембранах: приложения RO, NF и UF \| Yuchen Water](https://www.yuchensy.com/ru/vontron-ro-nf-membranes.html)
+- [Vontron LP22-8040 — мембранный элемент обратного осмоса для солоноватой воды](https://www.yuchensy.com/ru/vontron-ro-nf-membranes.html#lp22-8040) — условия подбора, сравнение паспортных данных и запрос проверки применимости.
 - [Отправьте отчет о воде или технологической жидкости на техническую проверку \| Yuchen Water](https://www.yuchensy.com/ru/water-analysis-membrane-selection.html)
 - [Категория диспенсеров воды \| Yuchen Water](https://www.yuchensy.com/ru/water-dispenser.html)
 - [Руководство по выбору OEM-фильтров: RO, PP, CTO и GAC \| Yuchen Water](https://www.yuchensy.com/ru/water-filter-oem-buyer-guide.html)
