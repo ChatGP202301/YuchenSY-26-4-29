@@ -1,0 +1,47 @@
+.ru-product-card > a {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.ru-product-card-media {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 230px;
+  padding: 14px;
+  overflow: hidden;
+  background: #f5f8fa;
+}
+.ru-product-card-media img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  object-fit: contain;
+}
+.ru-product-card > a :is(h2, h3, p) {
+  margin: 0;
+  padding: 10px 14px 0;
+}
+.ru-product-card > a :last-child {
+  padding-bottom: 14px;
+}
+.ru-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 1024px) {
+  .ru-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ru-product-card-media { height: 205px; }
+}
+@media (max-width: 680px) {
+  .ru-related-grid { grid-template-columns: 1fr; }
+  .ru-product-card-media { height: 185px; }
+}
