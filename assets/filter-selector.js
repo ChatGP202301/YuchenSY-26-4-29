@@ -83,8 +83,13 @@
     params.set('rfq_ids', selected.map((configuration) => configuration.id).join(','));
     params.set('rfq_filters', filterText(payload, filters));
     if (['pt', 'ru'].includes(payload.locale)) params.set('language', payload.locale);
-    if (payload.locale === 'ru' && payload.selectorId === 'big_blue') {
-      params.set('source_page', '/ru/big-blue-filter-cartridge-selection-guide.html');
+    const russianGuidePaths = {
+      big_blue: '/ru/big-blue-filter-cartridge-selection-guide.html',
+      quick_connect: '/ru/quick-connect-filter-cartridge-selection-guide.html'
+    };
+    const sourcePage = russianGuidePaths[payload.selectorId];
+    if (payload.locale === 'ru' && typeof sourcePage === 'string') {
+      params.set('source_page', sourcePage);
     }
     params.set('product', selected.map((configuration) => configuration.name).join('; '));
     params.set('product_family', clean(payload.selectorId));
