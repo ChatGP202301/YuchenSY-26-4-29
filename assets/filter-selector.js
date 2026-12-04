@@ -7,6 +7,7 @@
   const BOUNDARY = 'This is a preliminary OEM sourcing shortlist. Final connection, compatibility, dimensions and project requirements must be confirmed before quotation.';
 
   const clean = (value) => String(value || '').trim();
+  const message = (payload, key, fallback) => clean(payload && payload.ui && payload.ui[key]) || fallback;
   const valuesFor = (configuration, key) => {
     const values = configuration && configuration.filters && configuration.filters[key];
     return Array.isArray(values) ? values.map(clean).filter(Boolean) : [];
@@ -55,23 +56,23 @@
     const labels = fieldMap(payload);
     const selected = selectedConfigurations(payload, selectedIds);
     const lines = [
-      'OEM RFQ shortlist',
-      `Guide: ${clean(payload.guideTitle)}`,
+      message(payload, 'shortlist_title', 'OEM RFQ shortlist'),
+      `${message(payload, 'guide_label', 'Guide:')} ${clean(payload.guideTitle)}`,
       '',
-      'Selected requirements:'
+      message(payload, 'requirements', 'Selected requirements:')
     ];
     const activeFilters = Object.entries(filters || {}).filter((entry) => clean(entry[1]));
-    if (!activeFilters.length) lines.push(`- ${CONFIRMATION}`);
+    if (!activeFilters.length) lines.push(`- ${message(payload, 'confirmation', CONFIRMATION)}`);
     activeFilters.forEach(([key, value]) => lines.push(`- ${labels.get(key) || key}: ${clean(value)}`));
-    lines.push('', 'Requested configurations:');
+    lines.push('', message(payload, 'requested', 'Requested configurations:'));
     selected.forEach((configuration, index) => {
       lines.push(`${index + 1}. ${clean(configuration.name)} [${clean(configuration.id)}]`);
       (payload.fields || []).forEach((field) => {
         const value = clean(configuration.specs && configuration.specs[field.key]);
-        lines.push(`   - ${field.label}: ${value || CONFIRMATION}`);
+        lines.push(`   - ${field.label}: ${value || message(payload, 'confirmation', CONFIRMATION)}`);
       });
     });
-    lines.push('', BOUNDARY);
+    lines.push('', message(payload, 'boundary', BOUNDARY));
     return lines.join('\n');
   }
 
@@ -81,6 +82,10 @@
     params.set('rfq_guide', clean(payload.selectorId));
     params.set('rfq_ids', selected.map((configuration) => configuration.id).join(','));
     params.set('rfq_filters', filterText(payload, filters));
+    if (['pt', 'ru'].includes(payload.locale)) params.set('language', payload.locale);
+    if (payload.locale === 'ru' && payload.selectorId === 'big_blue') {
+      params.set('source_page', '/ru/big-blue-filter-cartridge-selection-guide.html');
+    }
     params.set('product', selected.map((configuration) => configuration.name).join('; '));
     params.set('product_family', clean(payload.selectorId));
     params.set('cta_location', 'filter_selector_result');
@@ -174,16 +179,17 @@
       root.querySelectorAll('[data-selector-choice]').forEach((checkbox) => {
         checkbox.disabled = !checkbox.checked && selected.length >= MAX_SELECTIONS;
       });
-      copyStatus.textContent = enabled
-        ? `${selected.length} of ${MAX_SELECTIONS} configurations selected.`
-        : '';
+      const countMessage = payload.ui && payload.ui.selected_count
+        ? `${selected.length}/${MAX_SELECTIONS} ${message(payload, 'selected_count', '')}`
+        : `${selected.length} of ${MAX_SELECTIONS} configurations selected.`;
+      copyStatus.textContent = enabled ? countMessage : '';
     };
 
     const appendCriterion = (list, key, selected, configuration) => {
       const row = create('div', 'sy-selector-match-row');
       const term = create('dt', '', labels.get(key) || key);
       const available = valuesFor(configuration, key);
-      const value = available.length ? available.join(' or ') : CONFIRMATION;
+      const value = available.length ? available.join(message(payload, 'or_separator', 'or')) : message(payload, 'confirmation', CONFIRMATION);
       const description = create('dd', available.length ? '' : 'sy-selector-confirm', value);
       if (available.length && !available.includes(selected)) description.classList.add('sy-selector-conflict');
       row.append(term, description);
@@ -199,17 +205,19 @@
         .filter((row) => row.match.status !== 'conflict')
         .sort((left, right) => {
           if (left.match.status !== right.match.status) return left.match.status === 'exact' ? -1 : 1;
-          return left.configuration.name.localeCompare(right.configuration.name, 'en');
+          return left.configuration.name.localeCompare(right.configuration.name, payload.locale || 'en');
         });
       const exactCount = matches.filter((row) => row.match.status === 'exact').length;
       const possibleCount = matches.length - exactCount;
-      resultHeading.textContent = matches.length === 1 ? '1 configuration to review' : `${matches.length} configurations to review`;
+      resultHeading.textContent = matches.length === 1
+        ? `1 ${message(payload, 'one_result', 'configuration to review')}`
+        : `${matches.length} ${message(payload, 'many_results', 'configurations to review')}`;
       resultSummary.textContent = matches.length
-        ? `${exactCount} exact based on stated source fields; ${possibleCount} possible with confirmation required.`
-        : 'No reviewed configuration satisfies every stated requirement. Reset one optional filter or send the requirement for engineering review.';
+        ? `${exactCount} ${message(payload, 'exact', 'exact based on stated source fields')}; ${possibleCount} ${message(payload, 'possible', 'possible with confirmation required')}.`
+        : message(payload, 'empty', 'No reviewed configuration satisfies every stated requirement. Reset one optional filter or send the requirement for engineering review.');
 
       if (!matches.length) {
-        resultList.appendChild(create('p', 'sy-selector-empty', 'No match found in this reviewed configuration set. The inquiry form can still be used for a custom project review.'));
+        resultList.appendChild(create('p', 'sy-selector-empty', message(payload, 'no_match', 'No match found in this reviewed configuration set. The inquiry form can still be used for a custom project review.')));
       }
       matches.forEach(({ configuration, match }) => {
         const card = create('article', `sy-selector-result-card sy-selector-result-${match.status}`);
@@ -218,15 +226,18 @@
         checkbox.type = 'checkbox';
         checkbox.value = configuration.id;
         checkbox.dataset.selectorChoice = 'true';
-        checkbox.setAttribute('aria-label', `Add ${configuration.name} to RFQ shortlist`);
-        const choiceText = create('span', '', 'Add to RFQ');
+        const choiceLabel = payload.locale === 'pt' || payload.locale === 'ru'
+          ? `${message(payload, 'add', 'Adicionar à lista para cotação')}: ${configuration.name}`
+          : `Add ${configuration.name} to RFQ shortlist`;
+        checkbox.setAttribute('aria-label', choiceLabel);
+        const choiceText = create('span', '', message(payload, 'add', 'Add to RFQ'));
         choice.append(checkbox, choiceText);
-        const badge = create('span', 'sy-selector-match-badge', match.status === 'exact' ? 'Exact on selected fields' : 'Possible · confirm missing fields');
+        const badge = create('span', 'sy-selector-match-badge', match.status === 'exact' ? message(payload, 'exact_badge', 'Exact on selected fields') : message(payload, 'possible_badge', 'Possible · confirm missing fields'));
         const heading = create('h4', '', configuration.name);
         const summary = create('p', '', configuration.summary);
         const criteria = create('dl', 'sy-selector-match-list');
         Object.entries(currentFilters).forEach(([key, value]) => appendCriterion(criteria, key, value, configuration));
-        const matrixLink = create('a', 'product-link', 'View in full matrix');
+        const matrixLink = create('a', 'product-link', message(payload, 'matrix_link', 'View in full matrix'));
         matrixLink.href = `#${encodeURIComponent(configuration.id)}`;
         card.append(choice, badge, heading, summary, criteria, matrixLink);
         resultList.appendChild(card);
@@ -288,14 +299,14 @@
       if (!selected.length) return;
       try {
         await copyText(buildRfqSummary(payload, selected, currentFilters));
-        copyStatus.textContent = 'RFQ summary copied.';
+        copyStatus.textContent = message(payload, 'copy_success', 'RFQ summary copied.');
         emit('yuchen:filter-rfq-copy', {
           selectorId: payload.selectorId,
           selectedCount: selected.length,
           ctaLocation: 'filter_selector_result'
         });
       } catch (error) {
-        copyStatus.textContent = 'Copy was unavailable. Continue to the inquiry form to keep the selected configuration IDs.';
+        copyStatus.textContent = message(payload, 'copy_failure', 'Copy was unavailable. Continue to the inquiry form to keep the selected configuration IDs.');
       }
     });
     contactLink.addEventListener('click', (event) => {
