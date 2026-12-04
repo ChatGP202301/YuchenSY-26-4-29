@@ -352,6 +352,13 @@
     banner.dataset.yuchenConsentBanner = 'true';
     banner.setAttribute('aria-label', 'Analytics privacy choice');
     banner.innerHTML = '<p>We use optional analytics to understand which pages lead to business inquiries. Analytics stays off until you accept; form details are never sent to analytics.</p><div><button type="button" class="btn btn-gold" data-consent-accept>Accept analytics</button><button type="button" class="btn btn-secondary" data-consent-reject>Decline</button><a data-consent-policy>Privacy policy</a></div>';
+    if (language().startsWith('ar')) {
+      banner.setAttribute('aria-label', 'خيارات الخصوصية');
+      banner.querySelector('p').textContent = 'نستخدم تحليلات اختيارية لمعرفة الصفحات التي تؤدي إلى استفسارات تجارية. تظل التحليلات معطلة حتى توافق، ولا نرسل إليها بيانات النماذج.';
+      banner.querySelector('[data-consent-accept]').textContent = 'السماح بالتحليلات';
+      banner.querySelector('[data-consent-reject]').textContent = 'رفض';
+      banner.querySelector('[data-consent-policy]').textContent = 'سياسة الخصوصية';
+    }
     if (language().startsWith('es')) {
       banner.setAttribute('aria-label', 'Preferencias de privacidad analítica');
       banner.querySelector('p').textContent = 'Usamos análisis opcionales para entender qué páginas generan consultas comerciales. Permanecen desactivados hasta que los aceptes; los datos del formulario nunca se envían al sistema de análisis.';
