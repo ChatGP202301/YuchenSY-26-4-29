@@ -18714,3 +18714,6 @@ These links complete the directory. Pages already linked above are omitted here.
 - [خراطيش ترشيح متخصصة](https://www.yuchensy.com/ar/functional-filter-cartridge.html) — حدد المادة المطلوب معالجتها ونوع الوصلة وأبعاد الخرطوشة. اطلب بيانات الأداء الخاصة بالطراز وظروف الاختبار قبل الاختيار.
 - [أجهزة تنقية المياه دون تناضح عكسي](https://www.yuchensy.com/ar/non-ro-water-purifier.html) — قارن مراحل المعالجة بمواصفات مياه التغذية والهدف من الترشيح. إذا كان خفض الملوحة مطلوبًا، فتحقق من بيانات الأداء قبل اختيار الجهاز.
 - [أنظمة الترشيح وتليين المياه الأوتوماتيكية](https://www.yuchensy.com/ar/automatic-water-filter-softener-systems.html) — للمقارنة بين الترشيح والتليين، أرسل تحليل المياه والعسر والتدفق المطلوب. راجع طرازات كل سلسلة قبل تحديد السعة.
+
+- [ترخيص بيانات Yuchen Water، الإصدار 1.0](https://www.yuchensy.com/ar/dataset-license-v1.html) — شروط عرض بيانات الاختبارات واستخدامها وطلب الإذن بإعادة استخدامها.
+- [اختيار غشاء Vontron PURO-ULD للتناضح العكسي في مياه الصرف الصناعي](https://www.yuchensy.com/ar/resources/vontron-puro-uld-antifouling-ro-membrane-industrial-wastewater-guide.html) — دليل فني لمقارنة غشاء PURO-ULD المقاوم للتلوث، وقراءة شروط الاختبار وتحديد بيانات المشروع اللازمة قبل الاختيار.
