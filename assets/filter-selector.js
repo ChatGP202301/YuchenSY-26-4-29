@@ -85,7 +85,8 @@
     if (['pt', 'ru'].includes(payload.locale)) params.set('language', payload.locale);
     const russianGuidePaths = {
       big_blue: '/ru/big-blue-filter-cartridge-selection-guide.html',
-      quick_connect: '/ru/quick-connect-filter-cartridge-selection-guide.html'
+      quick_connect: '/ru/quick-connect-filter-cartridge-selection-guide.html',
+      functional: '/ru/mineralization-scale-inhibition-resin-filter-guide.html'
     };
     const sourcePage = russianGuidePaths[payload.selectorId];
     if (payload.locale === 'ru' && typeof sourcePage === 'string') {
