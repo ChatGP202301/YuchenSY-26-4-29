@@ -18714,3 +18714,11 @@ These links complete the directory. Pages already linked above are omitted here.
 
 - [ترخيص بيانات Yuchen Water، الإصدار 1.0](https://www.yuchensy.com/ar/dataset-license-v1.html) — شروط عرض بيانات الاختبارات واستخدامها وطلب الإذن بإعادة استخدامها.
 - [اختيار غشاء Vontron PURO-ULD للتناضح العكسي في مياه الصرف الصناعي](https://www.yuchensy.com/ar/resources/vontron-puro-uld-antifouling-ro-membrane-industrial-wastewater-guide.html) — دليل فني لمقارنة غشاء PURO-ULD المقاوم للتلوث، وقراءة شروط الاختبار وتحديد بيانات المشروع اللازمة قبل الاختيار.
+
+## Accesorios para tratamiento de agua en español
+
+- [Válvula de cuatro puertos](https://www.yuchensy.com/es/four-port-valve.html) — Este cuerpo de válvula incorpora cuatro puertos de 3/8″ para la tubería del purificador. Para sustituir una válvula, determine adónde llega cada una de las cuatro líneas y qué función de conmutación cumple en el circuito.
+- [Racor de unión para portafiltros](https://www.yuchensy.com/es/housing-union.html) — Este racor de unión conecta el cabezal roscado de un portafiltros de gran diámetro con una tubería de PP-R. Tras la termofusión del manguito, la tuerca de unión permite separar el cabezal para el mantenimiento.
+- [Válvula reductora de presión en línea](https://www.yuchensy.com/es/inline-pressure-reducing-valve.html) — Esta válvula reductora se instala en línea en la alimentación del purificador. La entrada y la salida están en extremos opuestos y la flecha del cuerpo indica el sentido del flujo.
+- [Dispositivo de corte por fuga](https://www.yuchensy.com/es/leak-shutoff-device.html) — Este dispositivo sin alimentación eléctrica está diseñado para cortar el suministro de agua del purificador cuando el agua alcanza el mecanismo de disparo. Sus dos puertos se intercalan en la línea de alimentación. Seleccione la medida según el tubo existente antes de prever su montaje en un mueble.
+- [Codo reductor de conexión rápida](https://www.yuchensy.com/es/reducing-elbow.html) — Este codo de 90° conecta una toma roscada del filtro con un tubo de PE mediante un racor instantáneo. Las dos versiones comparten el tamaño nominal de la rosca y difieren en la conexión para el tubo.
