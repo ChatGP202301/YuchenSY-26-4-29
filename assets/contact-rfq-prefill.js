@@ -43,7 +43,25 @@
   };
   const configuration = String(params.get('configuration') || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f<>]/g, ' ').slice(0, 2500);
 
+  const membraneSources = {
+    'sy-oem-027': '/ru/product-быстросменные-картриджи-для-фильтра-воды-ro.html',
+    'sy-oem-032': '/ru/product-быстроразъёмное-соединение-ro.html',
+    'sy-oem-037': '/ru/product-быстроразъёмное-соединение-серия-2-ro.html'
+  };
+  const membraneId = params.get('product_id');
+  const membraneSource = membraneSources[membraneId];
+
   document.querySelectorAll('form.contact-form').forEach((form) => {
+    if (typeof membraneSource === 'string' && params.get('source_page') === membraneSource) {
+      const idField = form.querySelector('[data-membrane-product-id]');
+      const sourceField = form.querySelector('[data-membrane-source-page]');
+      if (idField && sourceField) {
+        idField.value = membraneId;
+        sourceField.value = membraneSource;
+        idField.disabled = false;
+        sourceField.disabled = false;
+      }
+    }
     Object.entries(values).forEach(([attribute, value]) => {
       form.querySelectorAll(`[${attribute}]`).forEach((field) => { field.value = value; });
     });
