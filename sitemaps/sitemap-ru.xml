@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://www.yuchensy.com/ru/ro-membrane.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://www.yuchensy.com/ru/ro-water-purifier.html</loc>
@@ -1231,4 +1231,8 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.yuchensy.com/pt/resources/electronics-ultrapure-water-ro-buyer-guide.html" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.yuchensy.com/ru/resources/electronics-ultrapure-water-ro-buyer-guide.html" />
   </url>
-<url><loc>https://www.yuchensy.com/ru/countertop-ro-water-dispenser-e500-ts1.html</loc><lastmod>2026-11-16</lastmod></url></urlset>
+<url><loc>https://www.yuchensy.com/ru/countertop-ro-water-dispenser-e500-ts1.html</loc><lastmod>2026-11-16</lastmod></url>  <url>
+    <loc>https://www.yuchensy.com/ru/resources/vontron-puro-uld-antifouling-ro-membrane-industrial-wastewater-guide.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+</urlset>

@@ -18722,3 +18722,8 @@ These links complete the directory. Pages already linked above are omitted here.
 - [Válvula reductora de presión en línea](https://www.yuchensy.com/es/inline-pressure-reducing-valve.html) — Esta válvula reductora se instala en línea en la alimentación del purificador. La entrada y la salida están en extremos opuestos y la flecha del cuerpo indica el sentido del flujo.
 - [Dispositivo de corte por fuga](https://www.yuchensy.com/es/leak-shutoff-device.html) — Este dispositivo sin alimentación eléctrica está diseñado para cortar el suministro de agua del purificador cuando el agua alcanza el mecanismo de disparo. Sus dos puertos se intercalan en la línea de alimentación. Seleccione la medida según el tubo existente antes de prever su montaje en un mueble.
 - [Codo reductor de conexión rápida](https://www.yuchensy.com/es/reducing-elbow.html) — Este codo de 90° conecta una toma roscada del filtro con un tubo de PE mediante un racor instantáneo. Las dos versiones comparten el tamaño nominal de la rosca y difieren en la conexión para el tubo.
+
+
+## Русское руководство по мембранам
+
+- [Мембрана обратного осмоса Vontron PURO-ULD для промышленных стоков](https://www.yuchensy.com/ru/resources/vontron-puro-uld-antifouling-ro-membrane-industrial-wastewater-guide.html) — условия испытаний, перепад давления и данные для инженерного подбора.
