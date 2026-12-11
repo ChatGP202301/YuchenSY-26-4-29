@@ -338,7 +338,21 @@
 </form></div>
 <div class="tx-card lab-panel" id="catalog">
 <h3>Download the English Catalog</h3><p>Get the laboratory water treatment catalog with series comparisons and technical specifications.</p>
-<p>Contact our team to request the English catalog.</p><a class="tx-btn tx-btn--solid" href="#inquiry">Request the English Catalog</a></div>
+<form method="post" data-catalog-form data-locale="en" data-catalog-id="laboratory-water-treatment-2026-en">
+<input type="hidden" name="source_page" value="/en/laboratory-water-syh.html">
+
+<div class="lab-form-grid">
+<label>Contact name <input name="name" autocomplete="name" maxlength="120" required></label>
+<label>Company <input name="company" autocomplete="organization" maxlength="160" required></label>
+<label>Work email <input name="email" autocomplete="email" type="email" maxlength="254" required></label>
+<label>Company website (optional) <input name="companyWebsite" autocomplete="url" type="url" maxlength="240"></label>
+<label>WhatsApp <input name="whatsapp" autocomplete="tel" type="tel" maxlength="32" required pattern="\+[0-9][0-9 .\-]{6,24}"></label>
+<label>Product <input name="specificProduct" value="Yuchen SYH" required readonly></label>
+</div>
+<label class="lab-consent"><input name="consent" type="checkbox" value="yes" required><span>I agree to the use of my details to provide the catalog. <a href="https://www.yuchensy.com/en/privacy-policy.html">Privacy policy</a></span></label>
+<input type="hidden" name="formStartedAt"><input name="website" tabindex="-1" autocomplete="off" hidden><div data-turnstile></div><button type="submit" class="tx-btn tx-btn--solid">Download English Catalog</button>
+<p role="status" data-form-status></p>
+</form></div>
 </div></div></section>
 </main>
 <footer class="footer">
@@ -357,4 +371,4 @@
   </div>
   <div class="footer-bottom"><div class="container"><a class="catalog-footer-link" href="https://www.yuchensy.com/en/filter-cartridge-catalog.html">Catalog</a> · Yuchen Water &middot; <a href="https://www.yuchensy.com/en/privacy-policy.html">Privacy Policy</a></div></div>
 </footer>
-<script src="../assets/site.min.js" defer></script></body></html>
+<script src="../assets/site.min.js" defer></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script><script src="../assets/catalog-config.js" defer></script><script src="../assets/laboratory-catalog-download.js?v=1" defer></script></body></html>
