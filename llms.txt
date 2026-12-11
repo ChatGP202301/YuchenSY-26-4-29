@@ -18727,3 +18727,20 @@ These links complete the directory. Pages already linked above are omitted here.
 ## Русское руководство по мембранам
 
 - [Мембрана обратного осмоса Vontron PURO-ULD для промышленных стоков](https://www.yuchensy.com/ru/resources/vontron-puro-uld-antifouling-ro-membrane-industrial-wastewater-guide.html) — условия испытаний, перепад давления и данные для инженерного подбора.
+
+## Laboratory Water Treatment
+
+- [Laboratory Water Treatment](https://www.yuchensy.com/en/laboratory-water-treatment.html)
+- [Yuchen SYR](https://www.yuchensy.com/en/laboratory-water-syr.html)
+- [Yuchen SYRL](https://www.yuchensy.com/en/laboratory-water-syrl.html)
+- [Yuchen SYS](https://www.yuchensy.com/en/laboratory-water-sys.html)
+- [Yuchen SYSL-A](https://www.yuchensy.com/en/laboratory-water-sysl-a.html)
+- [Yuchen SYSL](https://www.yuchensy.com/en/laboratory-water-sysl.html)
+- [Yuchen SYZ](https://www.yuchensy.com/en/laboratory-water-syz.html)
+- [Yuchen SYZL](https://www.yuchensy.com/en/laboratory-water-syzl.html)
+- [Yuchen SYH](https://www.yuchensy.com/en/laboratory-water-syh.html)
+- [Yuchen SYHL](https://www.yuchensy.com/en/laboratory-water-syhl.html)
+- [Yuchen SYC](https://www.yuchensy.com/en/laboratory-water-syc.html)
+- [Yuchen SYRO](https://www.yuchensy.com/en/laboratory-water-syro.html)
+- [Yuchen SYDRO](https://www.yuchensy.com/en/laboratory-water-sydro.html)
+- [Yuchen SYEL](https://www.yuchensy.com/en/laboratory-water-syel.html)
