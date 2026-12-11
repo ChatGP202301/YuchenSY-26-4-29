@@ -34,6 +34,8 @@
   const message = form.querySelector('[data-form-status]');
   const button = form.querySelector('button[type="submit"]');
   const turnstileMount = form.querySelector('[data-turnstile]');
+  const retryLink = laboratoryCatalog ? form.querySelector('[data-catalog-retry]') : null;
+  let retryUrl;
   let widgetId = null;
   let submissionId = crypto.randomUUID();
 
@@ -178,7 +180,15 @@
       document.body.appendChild(link);
       link.click();
       link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      if (retryLink) {
+        if (retryUrl) URL.revokeObjectURL(retryUrl);
+        retryUrl = objectUrl;
+        retryLink.href = objectUrl;
+        retryLink.download = link.download;
+        retryLink.hidden = false;
+      } else {
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      }
       const receiptPayload = { submissionId, catalogId: form.dataset.catalogId, receipt };
       if (window.YuchenDownloadReceipts) window.YuchenDownloadReceipts.report({ apiBase: config.apiBase, payload: receiptPayload });
       else fetch(`${config.apiBase}/v1/catalog/download-events`, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(receiptPayload), cache:'no-store', keepalive:true }).catch(() => {});
@@ -189,7 +199,7 @@
           ctaLocation: laboratoryCatalog ? 'laboratory_catalog_form' : 'filter_catalog_form'
         }
       }));
-      setStatus(strings.done, 'success');
+      setStatus(laboratoryCatalog && form.dataset.downloadSuccess || strings.done, 'success');
       form.reset();
       submissionId = crypto.randomUUID();
       resetStartedAt();
