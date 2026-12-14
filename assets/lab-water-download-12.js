@@ -73,7 +73,10 @@
     widgetId = window.turnstile.render(turnstileMount, {
       sitekey: config.turnstileSiteKey,
       action: 'oem_catalog_download',
-      size: 'flexible'
+      size: 'flexible',
+      callback: () => {
+        if (message.dataset.state === 'error' && message.textContent === strings.turnstile) setStatus('');
+      }
     });
     return true;
   };
@@ -105,7 +108,11 @@
     }
     const widgetToken = widgetId === null || !window.turnstile ? '' : window.turnstile.getResponse(widgetId);
     const turnstileToken = widgetToken || form.querySelector('input[name="cf-turnstile-response"]')?.value || '';
-    if (!turnstileToken) return setStatus(strings.turnstile, 'error');
+    if (!turnstileToken) {
+      renderTurnstile();
+      turnstileMount?.scrollIntoView({ block: 'center' });
+      return setStatus(strings.turnstile, 'error');
+    }
 
     const data = new FormData(form);
     const params = new URLSearchParams(location.search);
