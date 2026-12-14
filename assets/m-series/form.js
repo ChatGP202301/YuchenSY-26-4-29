@@ -21,6 +21,26 @@
  let id;
  f.addEventListener('submit',()=>{ok.hidden=true;id=f.querySelector('[data-submission-id]').value},true);
  new MutationObserver(()=>{if(!ok.hidden&&id){
- document.dispatchEvent(new CustomEvent('yuchen:quote-submit-success',{detail:{submissionId:id,ctaLocation:f.dataset.ctaLocation||'quote_form'}}));id=null;
+ document.dispatchEvent(new CustomEvent('yuchen:quote-submit-success',{detail:{confirmedSuccess:true,submissionId:id,ctaLocation:f.dataset.ctaLocation||'quote_form'}}));id=null;
  }}).observe(ok,{attributes:true,attributeFilter:['hidden']});
+})();
+
+;(()=>{
+ const button=document.querySelector('[data-add-evidence]');
+ if(!button)return;
+ const field=button.form.elements.namedItem('message');
+ const request=button.dataset.addEvidence;
+ const next=()=>field.value+(field.value?'\n':'')+request;
+ function update(){button.disabled=field.value.includes(request)||next().length>field.maxLength;}
+ button.addEventListener('click',()=>{
+   update();
+   if(button.disabled)return;
+   field.value=next();
+   field.dispatchEvent(new Event('input',{bubbles:true}));
+   field.focus();
+   field.setSelectionRange(field.value.length,field.value.length);
+ });
+ field.addEventListener('input',update);
+ button.form.addEventListener('reset',()=>queueMicrotask(update));
+ update();
 })();
