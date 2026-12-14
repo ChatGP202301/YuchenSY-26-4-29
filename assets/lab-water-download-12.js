@@ -72,7 +72,8 @@
     if (!window.turnstile || widgetId !== null || !turnstileMount) return false;
     widgetId = window.turnstile.render(turnstileMount, {
       sitekey: config.turnstileSiteKey,
-      action: 'oem_catalog_download'
+      action: 'oem_catalog_download',
+      size: 'flexible'
     });
     return true;
   };
@@ -85,7 +86,7 @@
     const poll = window.setInterval(() => {
       if (renderTurnstile()) window.clearInterval(poll);
     }, 250);
-    window.setTimeout(() => window.clearInterval(poll), 10000);
+    window.setTimeout(() => window.clearInterval(poll), 60000);
   }
 
   form.addEventListener('submit', async event => {
@@ -155,9 +156,13 @@
       const contentType = String(response.headers.get('content-type') || '').toLowerCase();
       const receipt = response.headers.get('x-catalog-receipt') || '';
       const blob = await response.blob();
-      if (!(response.headers.get('content-disposition') || '').includes('Yuchen_Laboratory_Water_Treatment_Catalog_2026_'+locale+'.pdf"')) throw new Error('catalog_unavailable');
+      if (!(response.headers.get('content-disposition') || '').endsWith('filename="Yuchen_Laboratory_Water_Treatment_Catalog_2026_'+locale+'.pdf"')) throw new Error('catalog_unavailable');
       if (!contentType.includes('application/pdf') || !blob.size || !receipt) throw new Error('catalog_unavailable');
 
+      const expectedHashes = {"it": "dcfc7de4247d540538d645680855d3516ae3d4f0dc66ef16e4836ad0495b5127", "ja": "5254e435c7df1639a2fa7b9f2210109a33adf46f167d3aeb44a652c257fcf976", "ko": "1f697c4a39440aae2affb200e7054674708ae09a3c028ed5b675dc58bf3aad63", "nl": "03d088db3f2e73d81b632d62f51944fc638cb8dbad36af749a9078ae23c5535b", "pl": "7725e030360aed863a476d3a06d685aa8d89b2e79d361f7796b7c13e57eeaacc", "cs": "a981de083af09152f7abdf4622dca421a717bf204440870c2f822655433dabc0", "sv": "c0f00d0a7e05b1c85d127322d21d6c60f121795468a6da81959f3b9105ca6234", "fi": "7a6e7ab415867a08d2316f89ac9eea58590e18aeb302df2f545cb15463d8059a", "id": "72675eade478596462b28a90ca54e881929a31a9ca80e1b3247b1adc3efd7ba6", "vi": "1ede43d3e109102b0074e8e42f0a95d0acc6be8f0f4f74399bd67917ce6b1691", "tr": "e5ff2c37d21f2765149e2ddccfc36096ed7370344cf08a06da1f4a04e0881ee4", "uz": "1fc6046fd312bfe51f56a4fa56fed5bd81dde0684d266e383887a9bfea5d042a"};
+      const digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+      const actualHash = Array.from(new Uint8Array(digest), n=>n.toString(16).padStart(2,'0')).join('');
+      if (actualHash !== expectedHashes[locale]) throw new Error('catalog_unavailable');
       document.dispatchEvent(new CustomEvent('yuchen:catalog-submit-success', {
         detail: {
           submissionId,
@@ -165,10 +170,13 @@
           ctaLocation: laboratoryCatalog ? 'laboratory_catalog_form' : 'filter_catalog_form'
         }
       }));
-      const expectedHashes = {"it": "dcfc7de4247d540538d645680855d3516ae3d4f0dc66ef16e4836ad0495b5127", "ja": "5254e435c7df1639a2fa7b9f2210109a33adf46f167d3aeb44a652c257fcf976", "ko": "1f697c4a39440aae2affb200e7054674708ae09a3c028ed5b675dc58bf3aad63", "nl": "03d088db3f2e73d81b632d62f51944fc638cb8dbad36af749a9078ae23c5535b", "pl": "7725e030360aed863a476d3a06d685aa8d89b2e79d361f7796b7c13e57eeaacc", "cs": "a981de083af09152f7abdf4622dca421a717bf204440870c2f822655433dabc0", "sv": "c0f00d0a7e05b1c85d127322d21d6c60f121795468a6da81959f3b9105ca6234", "fi": "7a6e7ab415867a08d2316f89ac9eea58590e18aeb302df2f545cb15463d8059a", "id": "72675eade478596462b28a90ca54e881929a31a9ca80e1b3247b1adc3efd7ba6", "vi": "1ede43d3e109102b0074e8e42f0a95d0acc6be8f0f4f74399bd67917ce6b1691", "tr": "e5ff2c37d21f2765149e2ddccfc36096ed7370344cf08a06da1f4a04e0881ee4", "uz": "1fc6046fd312bfe51f56a4fa56fed5bd81dde0684d266e383887a9bfea5d042a"};
-      const digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
-      const actualHash = Array.from(new Uint8Array(digest), n=>n.toString(16).padStart(2,'0')).join('');
-      if (actualHash !== expectedHashes[locale]) throw new Error('catalog_unavailable');
+      document.dispatchEvent(new CustomEvent('yuchen:catalog-pdf-verified', {
+        detail: {
+          submissionId,
+          resourceId: laboratoryCatalog ? form.dataset.catalogId : 'filter',
+          ctaLocation: laboratoryCatalog ? 'laboratory_catalog_form' : 'filter_catalog_form'
+        }
+      }));
       const objectUrl = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = objectUrl;
@@ -177,6 +185,14 @@
         : 'Yuchen_Water_OEM_Product_Catalog_2026.pdf');
       document.body.appendChild(link);
       link.click();
+      document.dispatchEvent(new CustomEvent('yuchen:catalog-download-started', {
+        detail: {
+          submissionId,
+          resourceId: laboratoryCatalog ? form.dataset.catalogId : 'filter',
+          ctaLocation: laboratoryCatalog ? 'laboratory_catalog_form' : 'filter_catalog_form'
+        }
+      }));
+
       link.remove();
       if (retryLink) {
         if (retryUrl) URL.revokeObjectURL(retryUrl);
