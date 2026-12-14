@@ -1,0 +1,27 @@
+.m-local .m-native{overflow-wrap:anywhere;hyphens:auto}
+.m-local .m-native h1{font-size:clamp(1.95rem,4vw,3.8rem);line-height:1.16;text-wrap:balance}
+.m-local .tx-hero-grid>*{min-width:0}
+.m-local .m-actions a,.m-local .tx-btn{white-space:normal;max-width:100%;flex-wrap:wrap;text-align:center}
+.m-local .m-native .tx-hero picture img,.m-local .m-native .m-grid img{max-width:100%;object-fit:contain;object-position:center}
+.m-local .m-native .tx-breadcrumb{display:flex;flex-wrap:wrap;gap:.4em;line-height:1.6}
+.m-local .m-native bdi{unicode-bidi:isolate}
+.m-local .m-grid>a{min-width:0}
+.m-local .m-native .m-guide h2{line-height:1.45}
+.m-local .m-native .m-guide p{line-height:1.75}
+.m-local .m-rfq input[type=email],.m-local .m-rfq input[type=tel]{direction:ltr;text-align:left}
+.m-local .m-native th,.m-local .m-native td{text-align:start}
+.m-local .m-native th:first-child{left:auto;inset-inline-start:0}
+.m-local .m-native tr>:first-child{max-width:40vw}
+.m-local[dir=rtl] .m-native{direction:rtl;line-height:1.85;text-align:right}
+.m-local[dir=rtl] .m-native :is(h1,h2,h3,p,a){letter-spacing:normal;line-height:1.65}
+.m-local[dir=rtl] .m-native .tx-hero h1{line-height:1.4}
+:lang(ko) .m-native{word-break:keep-all}
+@media(max-width:1050px){.m-local .m-native .m-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.m-local .m-native .m-grid,.m-local .m-native .m-grid:has(>a:nth-child(3):last-child){grid-template-columns:1fr}.m-local .m-native .tx-hero-grid{grid-template-columns:minmax(0,1fr)}.m-local .m-native .tx-btn{width:100%}.m-local .m-native th,.m-local .m-native td{padding:10px}}
+body.m-local>.yuchen-consent-banner{position:static!important;margin:16px auto;width:min(94%,1100px);box-shadow:none;inset:auto}
+body.m-local>.yuchen-consent-banner>div{display:flex;flex-direction:row;flex-wrap:wrap}
+body.m-local>.yuchen-consent-banner button{width:auto}
+.m-local .m-native .m-actions a{gap:.35em}
+.m-local .m-native .tx-breadcrumb a{max-width:100%}
+.m-local[dir=rtl] .m-native .tx-breadcrumb{unicode-bidi:isolate}
+.m-local .m-native .scroll{overscroll-behavior-inline:contain}
