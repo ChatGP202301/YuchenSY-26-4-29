@@ -20029,3 +20029,15 @@ Daily production (L/day) and outlet flow (L/min) are distinct. M5 and M5-800 are
 - [Система обратного осмоса CR-01 · оранжевый кронштейн, один манометр](https://www.yuchensy.com/ru/product-custom-ro-orange-bracket-single-gauge.html) — Фото компоновки. Артикул и характеристики уточняются.
 - [Система обратного осмоса CR-05 · дисплей и манометр](https://www.yuchensy.com/ru/product-custom-ro-gauge-digital-display.html) — Фото компоновки. Артикул и характеристики уточняются.
 - [Система обратного осмоса CR-04 · зелёный кронштейн, один манометр](https://www.yuchensy.com/ru/product-custom-ro-green-bracket-single-gauge.html) — Фото компоновки. Артикул и характеристики уточняются.
+
+
+## Комплектующие и системы очистки воды — RU
+
+- [Лицензия Yuchen Water на наборы данных v1.0](https://www.yuchensy.com/ru/dataset-license-v1.html)
+- [Клапан с четырьмя портами](https://www.yuchensy.com/ru/four-port-valve.html)
+- [Функциональные фильтрующие картриджи](https://www.yuchensy.com/ru/functional-filter-cartridge.html)
+- [Проходной редукционный клапан](https://www.yuchensy.com/ru/inline-pressure-reducing-valve.html)
+- [Устройство перекрытия воды при протечке](https://www.yuchensy.com/ru/leak-shutoff-device.html)
+- [Системы очистки воды без обратного осмоса](https://www.yuchensy.com/ru/non-ro-water-purifier.html)
+- [Комплектующие для водоочистки](https://www.yuchensy.com/ru/water-accessories.html)
+- [Как подобрать соединения и клапаны](https://www.yuchensy.com/ru/water-accessory-selection-guide.html)
