@@ -44,6 +44,11 @@
   const configuration = String(params.get('configuration') || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f<>]/g, ' ').slice(0, 2500);
 
   const membraneSources = {
+    'housing-bracket': '/ru/product-housing-filter.html',
+    'housing-screws': '/ru/product-housing-filter.html',
+    'product-smart-ro-water-purifier-400g-1200g': '/ru/product-smart-ro-water-purifier-400g-1200g.html',
+    'product-pump-free-five-stage-ro-water-purifier': '/ru/product-pump-free-five-stage-ro-water-purifier.html',
+    'product-ss-jumbo-housing': '/ru/product-ss-jumbo-housing.html',
     'sy-oem-027': '/ru/product-быстросменные-картриджи-для-фильтра-воды-ro.html',
     'sy-oem-032': '/ru/product-быстроразъёмное-соединение-ro.html',
     'sy-oem-037': '/ru/product-быстроразъёмное-соединение-серия-2-ro.html'
@@ -68,7 +73,7 @@
     form.querySelectorAll('[data-smart-ro-configuration]').forEach((field) => { field.value = configuration; });
     const message = form.querySelector('textarea[name="message"]');
     if (message && configuration && !message.value.includes(configuration)) {
-      message.value = `${message.value ? `${message.value}\n\n` : ''}${document.documentElement.lang === 'ru' ? 'Комплектация Smart RO' : 'Smart RO configuration'}:\n${configuration}`.slice(0, 4000);
+      message.value = `${message.value ? `${message.value}\n\n` : ''}${document.documentElement.lang === 'ru' ? (['housing-bracket','housing-screws'].includes(membraneId) ? 'Крепёж корпуса фильтра' : membraneId === 'product-ss-jumbo-housing' ? 'Комплектация корпуса Jumbo' : 'Комплектация Smart RO') : 'Smart RO configuration'}:\n${configuration}`.slice(0, 4000);
     }
     form.dataset.ctaLocation = values['data-cta-location-field'] || 'quote_form';
     const product = String(params.get('product') || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 180);
