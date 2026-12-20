@@ -1,0 +1,9 @@
+#industrial-catalog{max-width:1100px;margin:2rem auto;padding:clamp(12px,3vw,38px);background:#f1f6fa;color:#163554;scroll-margin-top:100px}
+#industrial-catalog form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;text-align:start}
+#industrial-catalog .wide{grid-column:1/-1}
+#industrial-catalog label{font-size:15px;line-height:1.5;font-weight:500}
+#industrial-catalog :is(input:not([type=checkbox]),select,textarea){width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:white;color:#132f4b;border:1px solid #95acbf;padding:10px;margin-top:5px;min-height:44px}
+#industrial-catalog input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+#industrial-catalog button{cursor:pointer;color:white;background:#0057aa;padding:15px;border:0;font:inherit;font-weight:bold}
+#industrial-catalog button:disabled{opacity:.6}
+#industrial-catalog [hidden]{display:none}
