@@ -29,6 +29,14 @@
     <div class="wide" data-verify></div><button class="wide" type="submit">${t[23]}</button>
     <div class="wide" role="status"></div><a hidden class="wide">${t[26]}</a></form>`;
   const form = root.querySelector('form');
+  // Keep telephone and email constraints aligned with the catalog Worker.
+  const phone = form.elements.namedItem('whatsapp');
+  phone.pattern = String.raw`\+(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9][0-9\s\(\).\-]{6,24}`;
+  phone.title = '+86 199 0831 1885';
+  form.elements.namedItem('email').pattern = String.raw`[^@\s]+@[^@\s]+\.[^@\s]+`;
+  for (const key of ['name', 'company', 'country']) {
+    form.elements.namedItem(key).pattern = String.raw`.*\S.*`;
+  }
   const config = window.YUCHEN_CATALOG_CONFIG || {};
   const status = form.querySelector('[role=status]');
   const link = form.querySelector('a');

@@ -7,3 +7,6 @@
 #industrial-catalog button{cursor:pointer;color:white;background:#0057aa;padding:15px;border:0;font:inherit;font-weight:bold}
 #industrial-catalog button:disabled{opacity:.6}
 #industrial-catalog [hidden]{display:none}
+
+#industrial-catalog select{min-height:46px;cursor:pointer}
+#industrial-catalog :is(input,select,textarea){scroll-margin-top:120px}
