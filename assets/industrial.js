@@ -60,11 +60,12 @@
   const compare=document.querySelector('#iw-compare');
   const chosen=new Set();
   let kind='';
+  const compactCode = s=>s.normalize('NFKC').toUpperCase().replace(/[\s_‐‑‒–—-]/g,'');
   function apply(){
     let count=0;
     for(const a of cards){
       const length=a.querySelector('[data-industrial-model]').dataset.length;
-      a.hidden=!!((kind && kind!==a.dataset.kind)||(size?.value && length!==size.value)||!a.id.includes(search.value.trim().toUpperCase()));
+      a.hidden=!!((kind && kind!==a.dataset.kind)||(size?.value && length!==size.value)||!compactCode(a.id).includes(compactCode(search.value)));
       if(!a.hidden)count++;
     }
     buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===kind));

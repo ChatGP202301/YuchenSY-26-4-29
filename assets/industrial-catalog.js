@@ -42,6 +42,20 @@
   const link = form.querySelector('a');
   const btn = form.querySelector('button');
   const catalogId = 'industrial-filtration-' + locale;
+  const signal = (eventName,detail={}) => {
+    try { window.YuchenMeasurement?.emit(eventName,{resourceId:catalogId,ctaLocation:'industrial_catalog',...detail}); } catch {}
+  };
+  // Only the matched referring host is retained, never the URL, query or buyer fields.
+  function attribution(){
+    try {
+      if (localStorage.getItem('yuchen_analytics_consent_v1') !== 'granted') return {};
+      const u = new URL(document.referrer);
+      const host = ['chatgpt.com','chat.openai.com','perplexity.ai','yandex.ru','yandex.com','google.com','bing.com','gemini.google.com'].find(d=>u.hostname===d||u.hostname==='www.'+d);
+      return host ? {referrerDomain:host} : {};
+    } catch { return {}; }
+  }
+  form.addEventListener('input',()=>signal('download_form_start'),{once:true});
+  form.addEventListener('invalid',()=>signal('filter_selector_result',{selectorId:'catalog_validation',resultBucket:'invalid'}),{once:true,capture:true});
   let widget, started = Date.now(), submissionId;
   const render = () => {
     if (!window.turnstile || !config.turnstileSiteKey) return;
@@ -53,6 +67,7 @@
     const trigger = event.target.closest('[data-industrial-model]');
     if (!trigger) return;
     const d = trigger.dataset;
+    signal('quote_cta_click',{ctaType:'industrial_model',ctaLocation:d.industrialModel});
     for (const key of ['model','length','micron']) form.elements.namedItem(key).value = (key === 'model' ? d.industrialModel : d[key]) || '';
     form.elements.interest.value = /^YW-B[PN]/.test(d.industrialModel) ? 'bags' : /^YW-(SC|HIC|HOC|HEC)/.test(d.industrialModel) ? 'components' : 'cartridges';
   });
@@ -65,7 +80,7 @@
     const data = Object.fromEntries(new FormData(form));
     submissionId ||= crypto.randomUUID();
     const payload = {
-      ...data, submissionId, catalogId, locale, formStartedAt:started, turnstileToken:token,
+      ...data, ...attribution(), submissionId, catalogId, locale, formStartedAt:started, turnstileToken:token,
       consent: !!data.consent, interests:[data.interest], sourcePage:location.origin+location.pathname,
       specificProduct:[data.model,data.length && 'L: '+data.length,data.micron && 'µm: '+data.micron].filter(Boolean).join(' / '),
       message:[data.oem && 'OEM',data.message].filter(Boolean).join('\n')
@@ -79,12 +94,15 @@
       const receipt = response.headers.get('x-catalog-receipt');
       if (!response.ok || !receipt || !response.headers.get('content-type')?.includes('application/pdf')) throw Error();
       const file = await response.blob();
-      if (!file.size) throw Error();
+      if (file.size<100 || await file.slice(0,5).text()!=='%PDF-' ||
+          !(await file.slice(-1024).text()).includes('%%EOF')) throw Error();
+      signal('catalog_submit_success',{submissionId,confirmedSuccess:true});
       if (link.href) URL.revokeObjectURL(link.href);
       link.href = URL.createObjectURL(file);
       link.download = catalogId+'.pdf';
       link.hidden = false;
       link.click();
+      signal('download_resource_select',{ctaType:'download_triggered',downloadId:submissionId});
       post('/v1/catalog/download-events',{submissionId,catalogId,receipt}).catch(()=>{});
       submissionId = null;
       started = Date.now();

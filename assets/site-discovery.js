@@ -10,6 +10,32 @@
   }
   function searchNormalize(value) { return normalize(value).replace(/(\d)[,.\u00a0\u202f ](?=\d{3}(?:\D|$))/gu, '$1').replace(/(\p{N})(?=\p{L})/gu, '$1 ').replace(/(\p{L})(?=\p{N})/gu, '$1 '); }
   function compact(value) { return searchNormalize(value).replace(/[^\p{L}\p{N}]/gu, ''); }
+  // Only card-level facts may satisfy an industrial specification query.
+  function cardHits(doc, query) {
+    if (!doc.cards) return null;
+    const q = normalize(query).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/(\d),(\d)/g,'$1.$2');
+    const code = compact(q);
+    if (/^pl[ _-]*[0-9]+[ _-]*[0-9]*[a-z]?$/.test(q)) return doc.cards.filter(c=>compact(c[0]).slice(2).startsWith(code)).map(c=>c[0]);
+    const hit = doc.cards.find(c=>compact(c[0])===code);
+    if (hit) return [hit[0]];
+    if (/^yw[\s_-]*[a-z]/.test(q)) return doc.cards.filter(c=>compact(c[0]).startsWith(code)).map(c=>c[0]);
+    const sizes=[], microns=[], ends=[];
+    const text = q.replace(/(\d+(?:\.\d+)?)\s*(?:′′|″|"|inch(?:es)?|дюйм[а-я]*|pulgadas?|polegadas?|pouces?|بوصة|zoll|寸|インチ|인치|pollici|inç)(?!\p{L})/gu,(_,x)=>{sizes.push(x);return ' '})
+      .replace(/(\d+(?:\.\d+)?)\s*(?:μm|um|microns?|микрон[а-я]*|мкм|micras?|ميكرون)(?!\p{L})/gu,(_,x)=>{microns.push(x);return ' '})
+      .replace(/\b(222|226|doe)\b/g,(_,x)=>{ends.push(x);return ' '}).trim();
+    if (!sizes.length && !microns.length && !ends.length) {
+      if (/^[a-z]{2,4}[\s-]*\d/.test(q) && doc.cards.some(c=>compact(c[0]).slice(2).startsWith(code))) return doc.cards.filter(c=>compact(c[0]).slice(2).startsWith(code)).map(c=>c[0]);
+      return null;
+    }
+    const family = normalize(doc.title+' '+doc.headings);
+    const terms=text.split(/[\s-]+/).filter(Boolean);
+    return doc.cards.filter(([id,length,micron,kind])=>{
+      const context=family+' '+normalize(kind);
+      return sizes.every(x=>length===x+'″') && microns.every(x=>micron!=='' && Number(micron)===Number(x))
+        && ends.every(x=>id.startsWith('YW-PL-') && id.split('-').pop().toLowerCase().startsWith(x))
+        && terms.every(t=>context.includes(t));
+    }).map(c=>c[0]);
+  }
   function prepare(documents) {
     return documents.map(function (doc) {
       return { doc: doc, title: searchNormalize(doc.title), headings: searchNormalize(doc.headings),
@@ -21,15 +47,17 @@
     if (!term) return [];
     var tokens = term.split(/[\s\-_/]+/u).filter(Boolean), model = compact(term);
     return prepared.map(function (item) {
+      var hits = cardHits(item.doc, query);
+      if (hits && !hits.length) return null;
       var exact = item.models.includes(model);
       var haystack = item.title + ' ' + item.headings + ' ' + item.text;
       var partialModel = model && /\d/.test(model) && item.models.some(function (m) { return m.includes(model); });
-      if (!exact && !partialModel && !tokens.every(function (t) { return haystack.includes(t); })) return null;
-      var score = exact ? 10000 : partialModel ? 600 : 0;
+      if (!hits && !exact && !partialModel && !tokens.every(function (t) { return haystack.includes(t); })) return null;
+      var score = exact ? 10000 : hits ? 800 : partialModel ? 600 : 0;
       score += item.title.includes(term) ? 250 : 0;
       score += item.headings.includes(term) ? 100 : 0;
       tokens.forEach(function (t) { score += item.title.includes(t) ? 30 : item.headings.includes(t) ? 10 : 1; });
-      return { document: item.doc, score: score };
+      return { document: hits ? Object.assign({},item.doc,{matchedCards:hits}) : item.doc, score: score };
     }).filter(Boolean).sort(function (a, b) {
       return b.score - a.score || (a.document.url < b.document.url ? -1 : a.document.url > b.document.url ? 1 : 0);
     }).map(function (item) { return item.document; });
@@ -153,11 +181,19 @@
       }
       return indexPromise;
     }
+    function measureSearch(bucket) {
+      try { window.YuchenMeasurement?.emit('filter_selector_result',{selectorId:'site_search',resultBucket:bucket}); } catch {}
+    }
     function renderMore() {
       var next = currentResults.slice(visibleCount, visibleCount + 10);
       next.forEach(function (doc) {
         var li = element('li'), a = element('a', 'yd-result-link', doc.title); a.href = doc.url;
+        if (doc.matchedCards) {
+          a.textContent += ' · ' + doc.matchedCards.join(' / ');
+          a.href += '#' + doc.matchedCards[0];
+        }
         a.dataset.ywDownloadBypass = 'true';
+        a.addEventListener('click',()=>measureSearch(doc.matchedCards?'card_click':'page_click'));
         li.append(a, element('p', 'yd-snippet', doc.description || doc.headings)); results.appendChild(li);
       });
       visibleCount += next.length; more.hidden = visibleCount >= currentResults.length;
@@ -170,6 +206,7 @@
       loadIndex().then(function (prepared) {
         if (revision !== queryRevision || !searchDialog.open) return;
         currentResults = core.search(prepared, value); visibleCount = 0;
+        measureSearch(currentResults.length?'results':'no_results');
         status.textContent = currentResults.length ? ui.results + ': ' + currentResults.length : ui.empty;
         renderMore();
       }).catch(function () { if (revision === queryRevision) status.textContent = ui.error; });

@@ -32,6 +32,10 @@
           const snippet = document.createElement('p');
           link.href = core.safePath(doc.url, location.href);
           link.textContent = doc.title;
+          if (hit.matchedCards) {
+            link.href += '#' + hit.matchedCards[0];
+            link.textContent += ' · ' + hit.matchedCards.join(' / ');
+          }
           snippet.textContent = doc.description || doc.headings;
           item.append(link, snippet);
           list.append(item);
