@@ -1,0 +1,31 @@
+
+.ex{color:#133344;background:#fff;line-height:1.55}
+.ex section{padding:52px 0}
+.ex .pair{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:6%}
+.ex h1,.ex h2{font-size:clamp(32px,3.7vw,54px);line-height:1.08;margin:12px 0 22px;letter-spacing:-.035em;color:#10344a}
+.ex h2{font-size:clamp(26px,2.5vw,38px)}
+.ex p{margin:12px 0 20px;font-size:17px}
+.ex .light{background:#f2f6f6}
+.ex #hero-photo{display:block;width:100%;height:clamp(390px,58vh,620px);object-fit:contain}
+.ex figure{margin:0}
+.ex figcaption{text-align:center;font-size:14px}
+.ex a:not(.btn){color:#126672;text-decoration:underline}
+.ex select{width:100%;padding:10px;border:1px solid #9eafb2;background:white;color:#123345;font:inherit;border-radius:4px}
+.ex form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.ex label{font-size:14px;font-weight:600}
+.ex .btn{grid-column:1/-1;justify-content:center;cursor:pointer}
+.ex .detail{width:100%;max-height:380px;object-fit:contain}
+.ex summary{cursor:pointer;font-weight:600;padding:15px 0}
+.ex details{border-top:1px solid #ccd8dd}
+@media(max-width:760px){.ex .pair{grid-template-columns:1fr;gap:24px}.ex section{padding:26px 0}.ex #hero-photo{height:320px}.ex form{grid-template-columns:1fr}.ex p{font-size:16px}}
+
+.ex form [hidden]{display:none!important}.ex form{gap:12px;min-width:0}.ex label,.ex .pair>div{min-width:0}
+.ex input,.ex textarea,.ex select{display:block;width:100%;max-width:100%;background:white;color:#14354b;border:1px solid #a4b9bc;padding:10px;border-radius:5px;font:400 16px/1.35 system-ui;box-sizing:border-box}
+.ex .wide,.ex form>div,.ex form>p{grid-column:1/-1}
+.ex form>p{margin:0;font-size:14px}.ex h1{font-size:clamp(29px,3vw,46px);overflow-wrap:anywhere}
+.ex .pair{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:5%}
+.ex .languages{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;padding-top:16px}
+.ex .btn{white-space:normal;min-height:46px}
+.ex section{padding:32px 0}.ex .form-error{color:#932821}.ex .form-success{color:#056c42}
+.ex summary{line-height:1.45}.ex .language-current{font-weight:bold}
+@media(max-width:760px){.ex .pair{grid-template-columns:minmax(0,1fr);gap:16px}.ex #hero-photo{height:235px}.ex section{padding:20px 0}.ex form{grid-template-columns:minmax(0,1fr)}.ex .languages{font-size:13px}.ex form{padding:12px}.ex form>div{max-width:100%;overflow-x:auto}.ex .container{width:92%}}
