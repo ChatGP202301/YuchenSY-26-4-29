@@ -86,6 +86,13 @@ BB denotes the described housing format, not brand origin or guaranteed cartridg
 - Samples, minimum order quantity and lead time require sales confirmation of project and customization requirements.
 <!-- E600_S_MIN_LLMS_END -->
 
+<!-- E600_S_EX_LLMS_START -->
+## E600-S-EX floor-standing RO water dispenser
+- [Canonical English product](https://www.yuchensy.com/en/product-e600-s-ex-ro-water-dispenser.html)
+- Three push-button taps deliver hot, ambient and cold water. Choose 5-stage or 6-stage RO filtration and a white or silver gray panel with compressor cooling.
+- Five stages use PP, GAC, CTO, RO and T33. The sixth stage adds mineralization or another specified cartridge. Confirm the configuration and quantity for quotation.
+<!-- E600_S_EX_LLMS_END -->
+
 <!-- PUBLIC_PAGE_LINKS_START -->
 ## Additional public page links
 
